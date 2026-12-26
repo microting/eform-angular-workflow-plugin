@@ -85,6 +85,7 @@ jobs:
       with:
         name: workflow-container
         path: workflow-container.tar
+        retention-days: 2
   workflow-test:
     needs: workflow-build
     runs-on: ubuntu-22.04
