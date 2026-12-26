@@ -13,10 +13,12 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-workflow-plugin
     - name: Preparing Frontend checkout
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         repository: microting/eform-angular-frontend
         ref: ${{ github.ref_name }}
@@ -38,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-workflow-plugin
     - name: Extract branch name
@@ -45,8 +48,8 @@ jobs:
       run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >> $GITHUB_OUTPUT
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-angular-frontend
         ref: ${{ steps.extract_branch.outputs.branch }}
         path: eform-angular-frontend
@@ -91,6 +94,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-workflow-plugin
     - name: Extract branch name
@@ -112,6 +116,7 @@ jobs:
         node-version: 22
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         repository: microting/eform-angular-frontend
         ref: ${{ steps.extract_branch.outputs.branch }}
@@ -178,6 +183,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-workflow-plugin
     - name: Create docker network
@@ -209,6 +215,7 @@ jobs:
         test: [a,b,c,d]
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-workflow-plugin
     - name: Extract branch name
@@ -234,6 +241,7 @@ jobs:
         node-version: 22
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         repository: microting/eform-angular-frontend
         ref: ${{ steps.extract_branch.outputs.branch }}
